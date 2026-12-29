@@ -2,7 +2,7 @@
 from datetime import date
 
 PIN = "090525"
-IMIE = "Skarbie"                  # w wołaczu, np. "Kochanie"
+IMIE = "Roksanko"                  # w wołaczu, np. "Kochanie"
 NASZ_DZIEN = date(2025, 5, 9)      # rok, miesiąc, dzień
 
 LIST = """Hej skarbie,
