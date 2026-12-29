@@ -1,0 +1,205 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Inter:wght@200;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif;background:#0d0b1f;color:#fff;overflow:hidden;user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #ffd9a0;outline-offset:2px}
+#tel{position:relative;width:min(100vw,430px);height:100vh;height:100dvh;margin:auto;overflow:hidden;
+ background:radial-gradient(130% 60% at 85% 100%,#e7a27c,transparent 70%),radial-gradient(90% 55% at 0 55%,#6d3f7e,transparent),#171331}
+.ekran{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(5dvh,env(safe-area-inset-top)) 20px 18px;animation:wej .35s ease-out}
+.ekran[hidden]{display:none}
+@keyframes wej{from{opacity:0;transform:scale(.94)}}
+.zegar{font-size:92px;font-weight:200;line-height:1.05}
+.pasek{margin-top:auto;width:135px;min-height:5px;border-radius:5px;background:#fff}
+#kropki{display:flex;gap:22px;margin:22px}
+#kropki i{width:13px;height:13px;border:1px solid #fff;border-radius:50%}
+#kropki i.p{background:#fff}
+.zle{animation:trz .4s}
+@keyframes trz{25%{transform:translateX(-22px)}50%{transform:translateX(18px)}75%{transform:translateX(-9px)}}
+#klaw{display:grid;grid-template-columns:repeat(3,min(78px,11dvh));gap:min(16px,2dvh) 24px;margin-top:1dvh}
+#klaw button{aspect-ratio:1;border-radius:50%;background:#ffffff24;backdrop-filter:blur(12px);font-size:34px;line-height:1}
+#klaw button:active{background:#ffffff80}
+#klaw small{display:block;font-size:10px;font-weight:600;letter-spacing:2px;min-height:12px}
+#klaw button:nth-child(10){grid-column:2}
+#widzety{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;margin-top:22px}
+.widzet{aspect-ratio:1;border-radius:22px;overflow:hidden;position:relative;background:#fff;color:#000;text-decoration:none}
+#wkal{padding:10px 8px;text-align:center}
+#wkal strong{display:block;text-align:left;padding-left:6px;font-size:12px;color:#ff3b30}
+#wkal .kal{margin-top:4px;gap:1px;line-height:18px;font-size:11px}
+#wkal .kal b{font-size:9px}
+#wkal .dzien{width:18px;margin:auto}
+#wmapa{background:#e8efe3}
+#wmapa iframe{position:absolute;left:0;top:-30px;width:100%;height:calc(100% + 60px);border:0;pointer-events:none}
+#wmapa span{position:absolute;left:0;right:0;bottom:0;padding:7px 10px;background:#fffffff0;font-size:11px;font-weight:600}
+#ikony{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;width:100%;margin-top:28px}
+#ikony button{font-size:12px}
+#ikony span{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 6px;border-radius:15px;font-size:32px}
+.app{background:#f2f2f7;color:#000;padding-inline:0;user-select:text}
+.app header{width:100%;display:flex;align-items:center;gap:12px;padding:0 14px 10px}
+.app header button{color:#007aff;font-size:17px}
+.app h1{font-size:20px;margin-left:auto;margin-right:auto;padding-right:70px}
+#tresc{flex:1;width:100%;overflow-y:auto;padding:10px 20px;text-align:center}
+.app .pasek{background:#000;margin-top:8px}
+.list{white-space:pre-wrap;text-align:left;font:500 25px/1.35 Caveat,cursive}
+figure{background:#fff;padding:12px 12px 6px;margin:0 8px 26px;box-shadow:0 8px 18px #0003;transform:rotate(-2deg);font:500 24px Caveat,cursive}
+figure:nth-child(even){transform:rotate(2.5deg)}
+figure img{width:100%;display:block}
+.licznik{font-size:88px;font-weight:200}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:22px;line-height:34px}
+.kal b{font-size:12px;color:#888}
+.kal .dzien{background:#ff3b30;color:#fff;border-radius:50%}
+.niebo{background:#171331;border-radius:20px;width:100%;touch-action:manipulation}
+.niebo g{cursor:pointer}
+.nast{animation:mig 1s infinite alternate}
+@keyframes mig{to{opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div id="tel">
+
+<section class="ekran" id="blokada">
+ <p id="data"></p><div class="zegar" id="godz"></div>
+ <button id="otworz" style="margin-top:auto;margin-bottom:18px">Stuknij lub przesuń w górę</button>
+ <div class="pasek" style="margin:0"></div>
+</section>
+
+<section class="ekran" id="kod" hidden>
+ <p id="komunikat" role="status" style="font-size:20px">Wpisz kod</p>
+ <div id="kropki"></div><div id="klaw"></div>
+ <button id="cofnij" style="margin:auto 10px 0 auto;font-size:17px">Anuluj</button>
+</section>
+
+<section class="ekran" id="pulpit" hidden>
+ <p style="font:500 40px Caveat,cursive" id="witaj"></p>
+ <div id="widzety">
+  <button class="widzet" id="wkal" aria-label="Kalendarz, otwórz Nasze dni"></button>
+  <a class="widzet" id="wmapa" target="_blank" rel="noopener"><span></span></a>
+ </div>
+ <div id="ikony"></div><div class="pasek"></div>
+</section>
+
+<section class="ekran app" id="app" hidden>
+ <header><button id="wroc">‹ Początek</button><h1 id="tytul"></h1></header>
+ <div id="tresc"></div><button class="pasek" aria-label="Wróć do początku"></button>
+</section>
+</div>
+<script>
+const D = __DANE__;
+const $ = id => document.getElementById(id);
+const el = (tag, tekst = "", klasa = "") => Object.assign(document.createElement(tag), {textContent: tekst, className: klasa});
+const pokaz = id => document.querySelectorAll(".ekran").forEach(e => e.hidden = e.id !== id);
+let kod = "", start = 0;
+
+function zegar() {
+  const t = new Date();
+  $("godz").textContent = t.toLocaleTimeString("pl-PL", {hour: "2-digit", minute: "2-digit"});
+  $("data").textContent = t.toLocaleDateString("pl-PL", {weekday: "long", day: "numeric", month: "long"});
+}
+zegar(); setInterval(zegar, 1000);
+
+$("otworz").onclick = () => pokaz("kod");
+$("blokada").ontouchstart = e => start = e.touches[0].clientY;
+$("blokada").ontouchend = e => { if (start - e.changedTouches[0].clientY > 60) { e.preventDefault(); pokaz("kod"); } };
+
+// Klawiatura PIN
+function kropki() {
+  $("kropki").replaceChildren(...[...D.pin].map((_, i) => el("i", "", i < kod.length ? "p" : "")));
+  $("cofnij").textContent = kod ? "Usuń" : "Anuluj";
+}
+function cyfra(c) {
+  if (kod.length >= D.pin.length) return;
+  kod += c; kropki();
+  if (kod.length === D.pin.length) setTimeout(() => {
+    if (kod === D.pin) return pokaz("pulpit");
+    $("komunikat").textContent = "Zły kod. Spróbuj jeszcze raz";
+    $("kropki").classList.add("zle");
+    setTimeout(() => { $("kropki").classList.remove("zle"); kod = ""; kropki(); }, 450);
+  }, 180);
+}
+const cofnij = () => { if (!kod) return pokaz("blokada"); kod = kod.slice(0, -1); kropki(); };
+["1|","2|ABC","3|DEF","4|GHI","5|JKL","6|MNO","7|PQRS","8|TUV","9|WXYZ","0|"].forEach(k => {
+  const [c, litery] = k.split("|"), b = el("button", c);
+  b.append(el("small", litery)); b.onclick = () => cyfra(c); $("klaw").append(b);
+});
+$("cofnij").onclick = cofnij; kropki();
+document.onkeydown = e => {
+  if (!$("kod").hidden && /^\d$/.test(e.key)) cyfra(e.key);
+  if (!$("kod").hidden && e.key === "Backspace") cofnij();
+  if (e.key === "Escape" && !$("app").hidden) pokaz("pulpit");
+};
+
+// Aplikacje
+function list(t) { t.append(el("div", D.list, "list")); }
+
+function zdjecia(t) {
+  if (!D.zdjecia.length) t.append(el("p", "Tu pojawią się Wasze zdjęcia. Dodaj je do folderu „zdjecia”."));
+  D.zdjecia.forEach(z => {
+    const f = el("figure"), img = el("img");
+    img.src = z.src; img.alt = z.podpis;
+    f.append(img, el("figcaption", z.podpis)); t.append(f);
+  });
+}
+
+function siatka() {
+  const [r, m, d] = D.od.split("-").map(Number);
+  const kal = el("div", "", "kal"), przesun = (new Date(r, m - 1, 1).getDay() + 6) % 7;
+  ["pn","wt","śr","cz","pt","so","nd"].forEach(x => kal.append(el("b", x)));
+  for (let i = 0; i < przesun; i++) kal.append(el("span"));
+  for (let i = 1; i <= new Date(r, m, 0).getDate(); i++) kal.append(el("span", i, i === d ? "dzien" : ""));
+  return kal;
+}
+
+function dni(t) {
+  const [r, m, d] = D.od.split("-").map(Number), n = new Date();
+  const ile = Math.round((Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) - Date.UTC(r, m - 1, d)) / 864e5);
+  t.append(el("div", ile, "licznik"), el("p", "dni od naszego dnia"));
+  const nazwa = el("h2", new Date(r, m - 1).toLocaleDateString("pl-PL", {month: "long", year: "numeric"}));
+  nazwa.style.marginTop = "26px";
+  t.append(nazwa, siatka());
+}
+
+function gwiazdy(t) {
+  const P = [[150,95],[190,55],[245,60],[270,110],[235,170],[150,255],[65,170],[30,110],[55,60],[110,55]];
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = (tag, a) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const niebo = svg("svg", {viewBox: "0 0 300 300", class: "niebo"});
+  const linia = svg("polyline", {fill: "none", stroke: "#ffd9a0", "stroke-width": 1.5});
+  const opis = el("p", "Stukaj migającą gwiazdę, aż coś zobaczysz.");
+  opis.style.margin = "18px 0"; let nr = 0; niebo.append(linia);
+  const g = P.map(([x, y], i) => {
+    const grupa = svg("g", {tabindex: 0, role: "button", "aria-label": "Gwiazda " + (i + 1)});
+    grupa.append(svg("circle", {cx: x, cy: y, r: 19, fill: "transparent"}), svg("circle", {cx: x, cy: y, r: 4, fill: "#fff"}));
+    grupa.onclick = () => {
+      if (i !== nr) return;
+      g[nr].classList.remove("nast"); nr++;
+      const pkt = P.slice(0, nr);
+      if (nr === P.length) { pkt.push(P[0]); linia.setAttribute("fill", "#e7a27c55"); opis.textContent = D.sekret; opis.className = "list"; }
+      else g[nr].classList.add("nast");
+      linia.setAttribute("points", pkt.join(" "));
+    };
+    grupa.onkeydown = e => { if (e.key === "Enter") grupa.onclick(); };
+    niebo.append(grupa); return grupa;
+  });
+  g[0].classList.add("nast"); t.append(niebo, opis);
+}
+
+// Nowa aplikacja = jedna funkcja wyżej + jedna linijka tutaj
+[["List","✉️","#ffd60a",list], ["Zdjęcia","🌷","#fff",zdjecia], ["Nasze dni","📅","#ff6b61",dni], ["Gwiazdy","✨","#2c2466",gwiazdy]]
+.forEach(([nazwa, znak, kolor, funkcja]) => {
+  const b = el("button"), s = el("span", znak); s.style.background = kolor;
+  b.append(s, nazwa); $("ikony").append(b);
+  b.onclick = () => { $("tytul").textContent = nazwa; $("tresc").replaceChildren(); $("tresc").scrollTop = 0; funkcja($("tresc")); pokaz("app"); };
+});
+// Widżety na pulpicie
+const [rok, mies] = D.od.split("-").map(Number);
+$("wkal").append(el("strong", new Date(rok, mies - 1).toLocaleDateString("pl-PL", {month: "long", year: "numeric"})), siatka());
+$("wkal").onclick = () => $("ikony").children[2].click();
+const q = encodeURIComponent(D.miejsce), mapa = el("iframe");
+mapa.src = "https://maps.google.com/maps?q=" + q + "&z=15&hl=pl&output=embed";
+mapa.title = "Mapa: " + D.miejsce; mapa.tabIndex = -1;
+$("wmapa").prepend(mapa);
+$("wmapa").href = "https://www.google.com/maps/search/?api=1&query=" + q;
+$("wmapa").querySelector("span").textContent = D.miejsce;
+$("witaj").textContent = "Cześć, " + D.imie;
+$("wroc").onclick = document.querySelector("#app .pasek").onclick = () => pokaz("pulpit");
+</script></body></html>
