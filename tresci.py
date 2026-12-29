@@ -20,6 +20,8 @@ JEST MI LEPIEJ!
 Dziękuję Tobie, za każdy dzień, który spędzamy razem, dziękuję Tobie za każdą cudowną chwilę, dziękuję za każdy uśmiech,
 dziękuję za wszystko co dla nas robisz i to jak o nas dbasz!
 
+Taka ciekawostka... Dziś mija równo nasze WSPÓLNE 600 DNI!
+Wszystkiego co najlepsze!!!!!
 Kocham Ciebie bardzo Roksanko i chcę aby to trwało już zawsze!
 
 Twój Michał <3"""
